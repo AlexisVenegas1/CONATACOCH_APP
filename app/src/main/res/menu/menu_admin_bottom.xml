@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_resumen"
+        android:icon="@drawable/ic_circle_dot"
+        android:title="Resumen" />
+    <item
+        android:id="@+id/nav_conductores"
+        android:icon="@drawable/ic_group"
+        android:title="Registro" />
+    <item
+        android:id="@+id/nav_flota"
+        android:icon="@drawable/ic_location_pin"
+        android:title="Flota" />
+    <item
+        android:id="@+id/nav_alertas"
+        android:icon="@drawable/ic_bell"
+        android:title="Alertas" />
+    <item
+        android:id="@+id/nav_reportes"
+        android:icon="@drawable/ic_wallet"
+        android:title="Reportes" />
+</menu>

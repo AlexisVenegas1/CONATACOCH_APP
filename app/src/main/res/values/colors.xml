@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Identidad CONATACOCH: paleta tricolor verde, blanco y negro.
+         El rojo se reserva para el botón de pánico y los mensajes de error. -->
+    <color name="conatacoch_verde">#10B981</color>
+    <color name="conatacoch_verde_oscuro">#047857</color>
+    <color name="conatacoch_verde_claro">#D1FAE5</color>
+    <color name="conatacoch_negro">#0F172A</color>
+    <color name="conatacoch_panico">#DC2626</color>
+    <color name="conatacoch_panico_oscuro">#7F1D1D</color>
+    <color name="conatacoch_error">#B91C1C</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

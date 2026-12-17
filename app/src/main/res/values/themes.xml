@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema claro con los colores de CONATACOCH (verde, blanco y negro).
+         Es claro a propósito: las pantallas están diseñadas sobre fondo claro y así se ven igual en todos los teléfonos. -->
+    <style name="Theme.CONATACOCHAPP" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/conatacoch_verde_oscuro</item>
+        <item name="colorPrimaryVariant">@color/conatacoch_negro</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/conatacoch_verde</item>
+        <item name="colorSecondaryVariant">@color/conatacoch_verde_oscuro</item>
+        <item name="colorOnSecondary">@color/conatacoch_negro</item>
+        <item name="android:textColorPrimary">@color/conatacoch_negro</item>
+    </style>
+
+    <!-- Pantallas que tapan todo, como una llamada entrante: aviso de reserva al conductor y "Tu colectivo llegó". -->
+    <style name="Theme.CONATACOCHAPP.PantallaCompleta" parent="Theme.CONATACOCHAPP">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@color/conatacoch_negro</item>
+        <item name="android:statusBarColor">@color/conatacoch_negro</item>
+        <item name="android:navigationBarColor">@color/conatacoch_negro</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+</resources>

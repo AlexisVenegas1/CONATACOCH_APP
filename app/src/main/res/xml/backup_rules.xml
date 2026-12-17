@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reglas de respaldo para Android 11 o anterior. -->
+<full-backup-content>
+    <!-- La sesión del conductor está cifrada con una llave del dispositivo que no se respalda,
+         así que no tiene sentido copiarla a otro teléfono. -->
+    <exclude domain="sharedpref" path="conatacoch_secure.xml" />
+</full-backup-content>

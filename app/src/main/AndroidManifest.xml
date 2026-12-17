@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://tools.android.com/tools">
+
+    <!-- PERMISOS DE UBICACIÓN Y RED -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- Permisos de Biometría (Huella Dactilar) -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <!-- Permiso extra para el almacenamiento de la caché del mapa -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CONATACOCHAPP"
+        android:usesCleartextTraffic="true">
+
+        <!-- Clave API de Google Maps -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+
+        <!-- 1. PANTALLA PRINCIPAL: MAPA DEL PASAJERO -->
+        <activity
+            android:name=".MapActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.CONATACOCHAPP"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 2. PANTALLA SECUNDARIA: LOGIN DE CONDUCTORES / PASAJEROS -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CONATACOCHAPP"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 3. PANTALLA DE CONDUCTORES: PANEL Y MAPA -->
+        <activity
+            android:name=".DriverActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CONATACOCHAPP"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 4. PANEL DE ADMINISTRADOR: CONDUCTORES, FLOTA, ALERTAS Y REPORTES -->
+        <activity
+            android:name=".AdminActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CONATACOCHAPP"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Comparte los reportes PDF (correo, Drive, WhatsApp) sin pedir permisos de almacenamiento -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.archivos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/archivos_compartidos" />
+        </provider>
+    </application>
+
+</manifest>

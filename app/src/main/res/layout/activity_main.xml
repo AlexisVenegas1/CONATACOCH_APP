@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F8FAFC">
+
+<LinearLayout
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp">
+
+    <!-- Logo de CONATACOCH (el mismo del ícono de la app) -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="112dp"
+        android:layout_height="112dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="4dp"
+        app:strokeColor="#E2E8F0"
+        app:strokeWidth="1dp">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/logo_conatacoch"
+            android:contentDescription="Logo de CONATACOCH" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="CONATACOCH"
+        android:textColor="@color/conatacoch_negro"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.12" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="32dp"
+        android:gravity="center"
+        android:text="Confederación Nacional de Taxis Colectivos de Chile"
+        android:textColor="#64748B"
+        android:textSize="13sp" />
+
+    <!-- Campo Correo Electrónico (Habilitado para Teclado Físico PC y Teclado Pantalla) -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:boxBackgroundMode="outline"
+        app:boxCornerRadiusTopStart="14dp"
+        app:boxCornerRadiusTopEnd="14dp"
+        app:boxCornerRadiusBottomStart="14dp"
+        app:boxCornerRadiusBottomEnd="14dp"
+        app:boxStrokeColor="@color/conatacoch_verde_oscuro"
+        app:hintTextColor="@color/conatacoch_verde_oscuro">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Correo electrónico"
+            android:inputType="textEmailAddress"
+            android:imeOptions="actionNext"
+            android:importantForAutofill="no"
+            android:autoHandwritingEnabled="false"
+            android:textColor="@color/conatacoch_negro"
+            android:textSize="16sp"
+            android:padding="16dp"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Campo Contraseña -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:boxBackgroundMode="outline"
+        app:boxCornerRadiusTopStart="14dp"
+        app:boxCornerRadiusTopEnd="14dp"
+        app:boxCornerRadiusBottomStart="14dp"
+        app:boxCornerRadiusBottomEnd="14dp"
+        app:boxStrokeColor="@color/conatacoch_verde_oscuro"
+        app:hintTextColor="@color/conatacoch_verde_oscuro"
+        app:endIconMode="password_toggle">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Contraseña"
+            android:inputType="textPassword"
+            android:imeOptions="actionDone"
+            android:importantForAutofill="no"
+            android:autoHandwritingEnabled="false"
+            android:textColor="@color/conatacoch_negro"
+            android:textSize="16sp"
+            android:padding="16dp"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Mensaje de error -->
+    <TextView
+        android:id="@+id/tvError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Credenciales incorrectas. Acceso denegado."
+        android:textColor="@color/conatacoch_error"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:visibility="gone"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Acción principal: conductor -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnLogin"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Ingresar como conductor"
+        android:textAllCaps="false"
+        android:textColor="@color/conatacoch_negro"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/conatacoch_verde"
+        app:cornerRadius="16dp" />
+
+    <!-- BOTÓN INGRESO CON HUELLA DACTILAR CONDUCTORES -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnHuella"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="12dp"
+        android:text="Ingresar con huella dactilar"
+        android:textAllCaps="false"
+        android:textColor="@color/conatacoch_negro"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:cornerRadius="16dp"
+        app:icon="@drawable/ic_fingerprint"
+        app:iconGravity="textStart"
+        app:iconTint="@color/conatacoch_negro"
+        app:strokeColor="@color/conatacoch_negro" />
+
+    <!-- Ingreso rápido de pasajeros anónimos -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnPasajeroAnonimo"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="12dp"
+        android:text="Continuar como pasajero"
+        android:textAllCaps="false"
+        android:textColor="@color/conatacoch_negro"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:cornerRadius="16dp"
+        app:strokeColor="#CBD5E1" />
+
+    <!-- Acceso al panel de administración (HU-11) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAdmin"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Acceso administrador"
+        android:textAllCaps="false"
+        android:textColor="#64748B"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
+</ScrollView>
